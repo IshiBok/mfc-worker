@@ -227,3 +227,22 @@ pub(crate) fn self_test() -> Result<()> {
     println!("CUDA SHA-256 self-test passed on {}", devices[0].name);
     Ok(())
 }
+
+#[cfg(test)]
+mod tests {
+    use super::Device;
+
+    #[test]
+    fn compute_capability_starts_at_maxwell() {
+        let device = |capability| Device {
+            ordinal: 0,
+            name: "test".into(),
+            capability,
+        };
+
+        assert!(device((3, 7)).check().is_err());
+        assert!(device((5, 0)).check().is_ok());
+        assert!(device((5, 2)).check().is_ok());
+        assert!(device((6, 0)).check().is_ok());
+    }
+}
